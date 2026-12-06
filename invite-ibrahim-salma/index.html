@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نحن في انتظاركم ❤️</title>
+<meta name="description" content="دعوة لحضور كتب كتاب إبراهيم مسلم مسلم و سلمي محمد محي، يوم الخميس ٧ يناير ٢٠٢٧">
+
+<!-- Link preview (WhatsApp, Facebook, Telegram, iMessage…).
+     !! After the site is online, replace SITE_URL in the 3 lines marked below with the real address,
+        e.g. https://ibrahim-salma.netlify.app — link previews need a full https:// address. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="نحن في انتظاركم ❤️">
+<meta property="og:description" content="دعوة لحضور كتب كتاب إبراهيم مسلم مسلم و سلمي محمد محي، يوم الخميس ٧ يناير ٢٠٢٧">
+<meta property="og:url" content="SITE_URL/">                                  <!-- ← replace SITE_URL -->
+<meta property="og:image" content="SITE_URL/og-image.jpg">                    <!-- ← replace SITE_URL -->
+<meta property="og:image:secure_url" content="SITE_URL/og-image.jpg">         <!-- ← replace SITE_URL -->
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="بسم الله الرحمن الرحيم">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Site icon (browser tab, home screen) -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F7F2E8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Rakkas&family=Katibeh&family=Lalezar&family=Marhey:wght@400..700&family=Reem+Kufi:wght@400..700&family=El+Messiri:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body data-lang="ar">
+<!-- ============ ENVELOPE INTRO ============ -->
+<div id="envelope">
+  <div class="env-video-wrap">
+    <video class="env-video" src="envelope-video-seal.mp4?v=1" muted playsinline preload="auto" aria-hidden="true"></video>
+    <!-- يمسح الحرفين المطبوعين على ختم الفيديو (A&J) ويحط مكانهم حرفَي إبراهيم و سلمي -->
+    <div class="env-seal-mono" aria-hidden="true"><span>I&amp;S</span></div>
+    <button class="env-seal-hit" aria-label="Open invitation"><span class="env-seal-ring"></span></button>
+  </div>
+  <div class="env-tap" data-i18n="envTap">المس الختم للفتح</div>
+</div>
+
+<!-- falling petals canvas (falls over the whole page, from the first section) -->
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <video class="hero-video-bg" src="hero-video.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-light" aria-hidden="true"></div>
+
+  <div class="intro">
+    <div class="intro-stage">
+      <!-- 1) bismillah + ayah, shown first and fading out together -->
+      <div class="ayah-block" id="ayahBlock">
+        <img class="invite-bismillah" src="invite-bismillah.png" alt="بسم الله الرحمن الرحيم">
+        <p class="ayah-text" id="ayahText"></p>
+        <p class="ayah-ref" data-i18n="ayahRef">سورة الروم · الآية ٢١</p>
+      </div>
+
+      <!-- 2) the invitation, fades in after the ayah fades out -->
+      <div class="invite-card">
+        <div class="invite-content">
+          <div class="inv-honor" data-i18n="invHonor">يتشرف</div>
+          <div class="inv-couple inv-couple-stacked">
+            <div class="inv-person">
+              <span class="inv-name" data-i18n="groomName">إبراهيم مسلم مسلم</span>
+            </div>
+            <div class="inv-and" data-i18n="invAnd">و</div>
+            <div class="inv-person">
+              <span class="inv-name" data-i18n="brideName">سلمي محمد محي</span>
+            </div>
+          </div>
+          <h1 class="inv-invite"><span data-i18n="invInvite">بدعوتكم لحضور</span> <span class="invite-diwani" data-i18n="invEvent">كتب كتاب</span></h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-arrow" href="#countdown" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l7 7 7-7"/><path d="M5 14l7 7 7-7" class="second"/></svg></a>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section id="countdown">
+  <div class="wrap reveal">
+    <p class="cd-when" data-i18n-html="invWhen">وذلك بمشيئة الله تعالى<br>يوم الخميس ٧ يناير ٢٠٢٧<br>من الساعة ١ إلى ٤ مساءً</p>
+    <div class="eyebrow" data-i18n="cdLabel">العد التنازلي</div>
+    <h2 class="cd-title" data-i18n="cdTitle">باقي على فرحتنا</h2>
+    <div class="cd-grid" id="cdGrid">
+      <div class="cd-unit"><div class="cd-box"><span data-unit="days">٠٠</span></div><span class="cd-label" data-i18n="unitDays">أيام</span></div>
+      <div class="cd-unit"><div class="cd-box"><span data-unit="hours">٠٠</span></div><span class="cd-label" data-i18n="unitHours">ساعات</span></div>
+      <div class="cd-unit"><div class="cd-box"><span data-unit="minutes">٠٠</span></div><span class="cd-label" data-i18n="unitMinutes">دقائق</span></div>
+      <div class="cd-unit"><div class="cd-box"><span data-unit="seconds">٠٠</span></div><span class="cd-label" data-i18n="unitSeconds">ثواني</span></div>
+    </div>
+    <p class="cd-done" id="cdDone" data-i18n="cdDone" hidden>الحمد لله، جاء يوم فرحتنا</p>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section id="location">
+  <div class="wrap reveal">
+    <h2 class="venue-name" data-i18n="venueName">دار الدفاع الجوي · تيبا روز · قاعة كاميليا</h2>
+    <p class="venue-addr" data-i18n="venueAddr">٧ شارع سور دار الدفاع الجوي، الحي العاشر، مدينة نصر، القاهرة</p>
+    <div class="map-frame">
+      <iframe title="Map — Air Defense House, Nasr City, Cairo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Air+Defense+House,+7+Sour+Dar+Al+Defaa+Al+Gawy,+Al+Golf,+Nasr+City,+Cairo&output=embed"></iframe>
+    </div>
+    <a class="map-link" href="https://maps.app.goo.gl/Q5WN6XcgEQBdb1hP9" target="_blank" rel="noopener" data-i18n="openMaps">افتح في خرائط جوجل</a>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section id="schedule">
+  <div class="wrap reveal">
+    <h2 class="section-title" data-i18n="scheduleTitle">جدول الفعاليات</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time" data-i18n="t1">١:٣٠ م</div><div class="tl-dot"></div><div class="tl-event" data-i18n="ev1">كتب الكتاب</div></div>
+      <div class="tl-item"><div class="tl-time" data-i18n="t2">٢:٣٠ م</div><div class="tl-dot"></div><div class="tl-event" data-i18n="ev2">البوفيه</div></div>
+      <div class="tl-item"><div class="tl-time" data-i18n="t3">٣:٣٠ م</div><div class="tl-dot"></div><div class="tl-event" data-i18n="ev3">التصوير والمباركة</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WISHES / DUAA ============ -->
+<section id="wishes">
+  <div class="wrap reveal">
+    <h2 class="section-title" data-i18n="wishesTitle">اترك لنا دعاءً أو رسالة</h2>
+    <p class="wishes-sub" data-i18n="wishesText">دعاؤكم أجمل هدية لنا، ستصلنا رسالتكم على بريدنا مباشرةً.</p>
+    <form id="wishForm" class="wish-form" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field">
+        <label for="w-name" data-i18n="fieldName">اسمك</label>
+        <input type="text" id="w-name" name="name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="w-msg" data-i18n="fieldWish">دعاؤك أو رسالتك</label>
+        <textarea id="w-msg" name="message" rows="5" data-i18n-placeholder="placeholderWish" placeholder="اكتب دعاءً أو أمنية للعروسين…"></textarea>
+      </div>
+      <p class="wish-error" id="wishError" role="alert" hidden></p>
+      <button class="btn-submit" type="submit" id="wishSubmit" data-i18n="sendWish">إرسال</button>
+    </form>
+    <div class="thanks" id="wishThanks">
+      <div class="wax-seal" style="animation:none">✓</div>
+      <div class="env-names" data-i18n="thanksTitle">جزاكم الله خيرًا</div>
+      <p style="margin-top:12px;color:#5A6653" data-i18n-html="thanksText">وصلنا دعاؤكم ورسالتكم.<br>بارك الله فيكم.</p>
+    </div>
+  </div>
+</section>
+
+<!-- music toggle -->
+<audio id="bgMusic" src="music.mp3" preload="auto"></audio>
+<div class="music-toggle-wrap" id="musicWrap">
+  <svg class="music-ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/></svg>
+  <button id="musicBtn" class="music-switch" type="button" role="switch" aria-checked="false" aria-label="الموسيقى" title="أغنيتنا"><span class="music-knob"></span></button>
+  <svg class="music-ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/><path class="slash" d="M3 3l18 18"/></svg>
+</div>
+
+<script src="script.js?v=1"></script>
+</body>
+</html>
