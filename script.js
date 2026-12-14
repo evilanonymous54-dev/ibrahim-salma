@@ -33,7 +33,7 @@
       invInvite: 'بدعوتكم لحضور',
       invEvent: 'حفل زفاف',
       groomName: 'إبراهيم مُسَلَّم',
-      brideName: 'سلمى عوض',
+      brideName: 'سلمى محي',
       invAnd: 'و',
       invWhen: 'وذلك بمشيئة الله تعالى<br>يوم الخميس ٧ يناير ٢٠٢٧<br>من الساعة ١ إلى ٤ مساءً',
       pageTitle: 'نحن في انتظاركم ❤️',
@@ -69,7 +69,7 @@
       invInvite: 'to invite you to the',
       invEvent: 'Wedding',
       groomName: 'Ibrahim Mosallam',
-      brideName: 'Salma Awad',
+      brideName: 'Salma Mohie',
       invAnd: '&',
       invWhen: "By Allah's will<br>on Thursday, 7 January 2027<br>From 1 PM to 4 PM",
       pageTitle: 'Ibrahim & Salma — Wedding',
@@ -106,7 +106,6 @@
       }
     });
 
-    document.getElementById('musicBtn').setAttribute('title', data.musicTooltip);
     if(typeof renderCountdown === 'function') renderCountdown();
     if(typeof renderAyah === 'function') renderAyah();
   }
@@ -243,43 +242,6 @@
     if(running && !reduceMotion){ requestAnimationFrame(drawPetals); }
   });
 
-  /* ---------- our song: الله يبارك فيهم ----------
-     كل ما تحط ملف music.mp3 جديد، MUSIC_START هيحدد من الثانية كام تبدأ (0 = من الأول) */
-  var MUSIC_START = 0;
-  var musicOn = false, musicStarted = false;
-  var btn = document.getElementById('musicBtn');
-  var musicWrap = document.getElementById('musicWrap');
-  function showMusicState(on){
-    musicWrap.classList.toggle('on', on);
-    btn.setAttribute('aria-checked', String(on));
-  }
-  var bgMusic = document.getElementById('bgMusic');
-  bgMusic.addEventListener('ended', function(){
-    bgMusic.currentTime = 0;
-    bgMusic.play().catch(function(){});
-  });
-  function startMusic(){
-    if(musicOn) return;
-    if(!musicStarted){ musicStarted = true; bgMusic.currentTime = MUSIC_START; }
-    bgMusic.play().catch(function(){});
-    musicOn = true;
-    showMusicState(true);
-  }
-  function stopMusic(){
-    bgMusic.pause();
-    musicOn = false;
-    showMusicState(false);
-  }
-  btn.addEventListener('click', function(){ musicOn ? stopMusic() : startMusic(); });
-
-  // Pause while the page is hidden (minimised, other tab, other app, phone locked) and resume on return
-  // if the guest had the music on. musicOn is the guest's choice, so the switch is left untouched.
-  function pauseForHidden(){ if(!bgMusic.paused) bgMusic.pause(); }
-  function resumeIfOn(){ if(musicOn && bgMusic.paused) bgMusic.play().catch(function(){}); }
-  document.addEventListener('visibilitychange', function(){ document.hidden ? pauseForHidden() : resumeIfOn(); });
-  addEventListener('pagehide', pauseForHidden);      // iOS Safari / leaving the page
-  addEventListener('pageshow', function(){ if(!document.hidden) resumeIfOn(); });
-
   /* ---------- envelope open ---------- */
   var env = document.getElementById('envelope');
   var envSealHit = env.querySelector('.env-seal-hit');
@@ -292,7 +254,6 @@
     setTimeout(function(){
       env.classList.add('opened');
       startHeroSequence();
-      startMusic();
       setTimeout(function(){ env.remove(); }, reduceMotion ? 200 : 900);
     }, wait);
   }
