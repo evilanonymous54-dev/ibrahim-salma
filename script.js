@@ -67,7 +67,7 @@
       invHonor: 'We are honoured to invite you to',
       invEvent: 'our Aqad & Wedding',
       groomName: 'Ibrahim Mosallam',
-      brideName: 'Salma Mohie',
+      brideName: 'Salma Muhyi',
       invAnd: '&',
       invWhen: "By Allah's will<br>on Thursday, 7 January 2027<br>From 1 PM to 4 PM",
       pageTitle: 'Ibrahim & Salma — Wedding',
