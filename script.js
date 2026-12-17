@@ -26,12 +26,11 @@
       thanksTitle: 'جزاكم الله خيرًا',
       thanksText: 'وصلنا دعاؤكم ورسالتكم.<br>بارك الله فيكم وأسعد قلوبكم.',
       venueName: 'دار الدفاع الجوي · Tiba Rose · قاعة كاميليا',
-      venueAddr: '٧ شارع سور دار الدفاع الجوي، الحي العاشر، مدينة نصر، القاهرة',
+      venueAddr: 'دار الدفاع الجوي – شارع النزهة، مدينة نصر',
       envTap: 'المس الختم للفتح',
       t1: '١:٣٠ م', t2: '٢:٣٠ م', t3: '٣:٣٠ م',
-      invHonor: 'يتشرف',
-      invInvite: 'بدعوتكم لحضور',
-      invEvent: 'حفل زفاف',
+      invHonor: 'نتشرف بدعوتكم لحضور',
+      invEvent: 'عقد قران وحفل زفاف',
       groomName: 'إبراهيم مُسَلَّم',
       brideName: 'سلمى محي',
       invAnd: 'و',
@@ -62,12 +61,11 @@
       thanksTitle: 'Jazakum Allahu khayran',
       thanksText: 'Your duaa and message have reached us.<br>May Allah bless you.',
       venueName: 'Camellia Hall · Tiba Rose · Air Defense House',
-      venueAddr: '7 Sour Dar Al Defaa Al Gawy St, Al Golf, Nasr City, Cairo',
+      venueAddr: 'Air Defense House – Al Nozha St, Nasr City, Cairo',
       envTap: 'Tap the seal to open',
       t1: '1:30 PM', t2: '2:30 PM', t3: '3:30 PM',
-      invHonor: 'It is the pleasure of',
-      invInvite: 'to invite you to the',
-      invEvent: 'Wedding',
+      invHonor: 'We are honoured to invite you to',
+      invEvent: 'our Aqad & Wedding',
       groomName: 'Ibrahim Mosallam',
       brideName: 'Salma Mohie',
       invAnd: '&',
@@ -242,19 +240,45 @@
     if(running && !reduceMotion){ requestAnimationFrame(drawPetals); }
   });
 
-  /* ---------- envelope open ---------- */
+  /* ---------- envelope open: always land on the first page ---------- */
   var env = document.getElementById('envelope');
   var envSealHit = env.querySelector('.env-seal-hit');
   var envVideo = env.querySelector('.env-video');
+
+  function scrollToFirstPage(){
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';   // instant, مش smooth رغم scroll-behavior في الـCSS
+    try{ window.scrollTo({top:0, left:0, behavior:'instant'}); }catch(e){ window.scrollTo(0, 0); }
+    root.style.scrollBehavior = prev;
+    if(window.location.hash){
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollToFirstPage();
+  document.body.style.overflow = 'hidden';   // اقفل التمرير وانت على الظرف، عشان ميتفتحش وانت في نص الصفحة
+  addEventListener('load', function(){
+    if(env && !env.classList.contains('opened')) scrollToFirstPage();
+  });
+
   function openEnvelope(){
     if(env.classList.contains('opening') || env.classList.contains('opened')) return;
     env.classList.add('opening');
+    scrollToFirstPage();
     if(envVideo) envVideo.play().catch(function(){});
     var wait = reduceMotion ? 200 : 3000;
     setTimeout(function(){
+      document.body.style.overflow = '';
+      scrollToFirstPage();
       env.classList.add('opened');
       startHeroSequence();
-      setTimeout(function(){ env.remove(); }, reduceMotion ? 200 : 900);
+      setTimeout(function(){
+        env.remove();
+        // أي تمرير ناعم كان لسه بيكمل ورا الظرف يقف هنا — آخر تصحيح لأول الصفحة
+        scrollToFirstPage();
+        requestAnimationFrame(scrollToFirstPage);
+      }, reduceMotion ? 200 : 900);
     }, wait);
   }
   envSealHit.addEventListener('click', openEnvelope);
